@@ -1,0 +1,697 @@
+/* Variáveis de Cores */
+:root {
+    --primary-color: #6a00a0; /* Roxo */
+    --secondary-color: #8c0050; /* Bordô/Magenta Escuro */
+    --background-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    --light-bg-color: #f8f0ff; /* Fundo claro com toque de roxo */
+    --white: #ffffff;
+    --text-dark: #333333;
+    --text-light: #f4f4f4;
+}
+
+/* Base e Tipografia */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: var(--white);
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-dark);
+}
+
+ul {
+    list-style: none;
+}
+
+.section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.section > p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 50px;
+}
+
+/* Botões */
+.btn-agendar, .btn-agendar-hero, .btn-submit {
+    background: var(--background-gradient);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.btn-agendar-hero:hover, .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-ver-servicos {
+    color: var(--primary-color);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    border: 2px solid var(--primary-color);
+    transition: background-color 0.3s ease;
+    margin-left: 15px;
+}
+
+.btn-ver-servicos:hover {
+    background-color: rgba(106, 0, 160, 0.1);
+}
+
+/* Navbar e Hero Section */
+.hero-section {
+    /* AJUSTE: Maior padding superior e inferior no desktop */
+    padding: 50px 0 100px 0; 
+    background: var(--light-bg-color);
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.logo i {
+    font-size: 1.5em;
+    margin-right: 5px;
+    background: -webkit-linear-gradient(var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a:not(.btn-agendar) {
+    color: var(--text-dark);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:not(.btn-agendar):hover {
+    color: var(--secondary-color);
+}
+
+.hamburger {
+    display: none; /* Esconder em desktop */
+    font-size: 1.5em;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* Hero Content */
+.hero-content {
+    display: flex;
+    align-items: center;
+    max-width: 1200px;
+    /* AJUSTE: Maior margem superior para afastar da navbar */
+    margin: 80px auto 0; 
+    padding: 0 5%;
+    text-align: left;
+}
+
+.hero-text {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.tag-line {
+    background: var(--background-gradient);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero-text h2 {
+    font-size: 3.5em;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-text h2 strong {
+    background: -webkit-linear-gradient(var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.hero-buttons a {
+    margin-right: 15px;
+}
+
+.hero-image {
+    flex: 1;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    background-color: var(--white);
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    filter: grayscale(100%); /* Efeito P&B como na imagem */
+}
+
+/* Seção Serviços */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card-servico {
+    background-color: var(--light-bg-color);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.card-servico:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.icon-wrapper {
+    background: var(--background-gradient);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.icon-wrapper i {
+    color: var(--white);
+    font-size: 1.5em;
+}
+
+.card-servico h3 {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.card-servico p:not(.preco) {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.preco {
+    font-weight: 700;
+    background: -webkit-linear-gradient(var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Seção Galeria */
+.galeria-section {
+    background-color: var(--white);
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.galeria-item {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.galeria-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Seção Depoimentos */
+.depoimentos-section {
+    background-color: var(--light-bg-color);
+}
+
+.depoimentos-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card-depoimento {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    flex: 1;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.estrelas {
+    color: gold;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.card-depoimento p {
+    font-style: italic;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.nome-cliente {
+    background: -webkit-linear-gradient(var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+/* Seção Contato/Agendamento */
+.contato-section {
+    text-align: center;
+}
+
+.contato-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Info à esquerda, Formulário à direita */
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* Informações de Contato */
+.info-contato {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card-info {
+    background-color: var(--light-bg-color);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.icon-circle {
+    background: var(--background-gradient);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.icon-circle i {
+    color: var(--white);
+    font-size: 1.2em;
+}
+
+.card-info h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.card-info p {
+    font-size: 0.9em;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Formulário de Agendamento */
+.form-agendamento {
+    background-color: var(--light-bg-color);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.form-agendamento h3 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-agendamento label {
+    display: block;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+.form-agendamento input, 
+.form-agendamento select, 
+.form-agendamento textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1em;
+    resize: vertical;
+}
+
+.form-agendamento textarea {
+    min-height: 100px;
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 30px;
+    padding: 12px 0;
+}
+
+/* Rodapé/Footer */
+.main-footer {
+    background: #2a0040; /* Cor escura do gradiente para o fundo */
+    color: var(--text-light);
+    padding: 60px 5% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content h3 {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.footer-content ul li, .footer-content p, .footer-content address {
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-content a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+}
+
+.footer-content a:hover {
+    color: var(--white);
+}
+
+.footer-logo .logo h2 {
+    color: var(--white);
+}
+
+.footer-logo .logo i {
+    background: -webkit-linear-gradient(var(--white), var(--white));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.social-icons {
+    margin-top: 15px;
+}
+
+.social-icons a {
+    font-size: 1.5em;
+    margin-right: 15px;
+}
+
+.footer-contato i {
+    margin-right: 10px;
+    color: var(--secondary-color);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    font-size: 0.8em;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer-bottom .fa-heart {
+    color: var(--secondary-color);
+    margin: 0 5px;
+}
+
+/* WhatsApp Float Button */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: var(--white);
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    line-height: 60px;
+    z-index: 100;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+/* -------------------------------------- */
+/* RESPONSIVIDADE (MEDIA QUERIES) - AJUSTADA */
+/* -------------------------------------- */
+
+/* Tablet (Max-width: 992px) */
+@media (max-width: 992px) {
+    .section {
+        padding: 60px 4%;
+    }
+
+    /* Hero Section - Ajuste */
+    .hero-section {
+        padding: 30px 0 60px 0; 
+    }
+    
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 0 4%;
+        /* AJUSTE: Margem superior ajustada para tablet */
+        margin: 40px auto 0; 
+    }
+
+    .hero-image {
+        max-width: 100%;
+    }
+
+    /* Galeria */
+    .galeria-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    /* Depoimentos */
+    .depoimentos-container {
+        flex-wrap: wrap;
+    }
+
+    .card-depoimento {
+        flex-basis: 45%; /* 2 por linha */
+    }
+
+    /* Contato */
+    .contato-container {
+        grid-template-columns: 1fr; /* Uma coluna */
+    }
+
+    .info-contato {
+        grid-template-columns: 1fr 1fr; /* 2 por linha */
+    }
+    
+    /* Footer */
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+    }
+
+    .footer-logo {
+        grid-column: span 2; /* O logo ocupa 2 colunas */
+    }
+}
+
+/* Mobile (Max-width: 600px) */
+@media (max-width: 600px) {
+    .section {
+        padding: 40px 3%;
+    }
+
+    /* Navbar/Menu Mobile */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: var(--primary-color);
+        padding: 20px 0;
+        z-index: 99;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        text-align: center;
+        margin: 10px 0;
+    }
+    
+    .nav-links a {
+        color: var(--white);
+        padding: 10px 0;
+        display: block;
+    }
+
+    .hamburger {
+        display: block; /* Mostrar o menu hamburger */
+    }
+    
+    .btn-agendar {
+        width: 80%;
+        margin: 10px auto;
+    }
+
+    /* Hero Section - Ajuste */
+    .hero-section {
+        padding: 20px 0 40px 0; 
+        min-height: initial; 
+    }
+
+    .hero-content {
+        /* AJUSTE: Margem superior ajustada para mobile */
+        margin: 30px auto 0; 
+    }
+    
+    .hero-text h2 {
+        font-size: 2.5em;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-buttons a {
+        margin: 0;
+        text-align: center;
+    }
+
+    /* Serviços */
+    .servicos-grid {
+        grid-template-columns: 1fr; /* Uma coluna */
+    }
+
+    /* Depoimentos */
+    .depoimentos-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .card-depoimento {
+        flex-basis: 100%;
+    }
+
+    /* Contato */
+    .info-contato {
+        grid-template-columns: 1fr; /* Uma coluna */
+    }
+
+    /* Footer */
+    .footer-content {
+        grid-template-columns: 1fr; /* Uma coluna */
+        text-align: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+        line-height: 50px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
